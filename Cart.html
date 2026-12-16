@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingpin Pizzat</title>
+
+  <style>
+    :root {
+      --cart-accent: #c0392b;
+      --cart-accent-dark: #962d22;
+      --cart-bg: #ffffff;
+      --cart-border: #e5e5e5;
+      --cart-text: #222;
+      --cart-muted: #777;
+    }
+
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; background: #faf7f2; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .layout { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+    .menu { display: grid; gap: 1rem; flex: 1; min-width: 260px; }
+    .pizza { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .add-to-cart { background: #c0392b; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; transition: transform .1s; }
+    .add-to-cart.added { transform: scale(0.95); opacity: 0.8; }
+
+    /* Ostoskori */
+    .cart-box {
+      background: var(--cart-bg);
+      color: var(--cart-text);
+      border: 1px solid var(--cart-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      max-width: 480px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .cart-box h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+    .cart-empty { color: var(--cart-muted); margin: 0; }
+    .cart-list { list-style: none; margin: 0; padding: 0; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--cart-border);
+    }
+    .cart-item-info { display: flex; flex-direction: column; }
+    .cart-item-name { font-weight: 600; }
+    .cart-item-price { font-size: 0.85rem; color: var(--cart-muted); }
+    .cart-item-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .cart-qty { min-width: 1.5rem; text-align: center; }
+    .cart-item-sum { font-weight: 600; min-width: 4.5rem; text-align: right; }
+    .cart-btn {
+      width: 28px; height: 28px;
+      border: 1px solid var(--cart-border);
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .cart-btn:hover { background: #f3f3f3; }
+    .cart-remove { border: none; background: none; color: var(--cart-muted); cursor: pointer; font-size: 1rem; }
+    .cart-remove:hover { color: var(--cart-accent); }
+    .cart-total { display: flex; justify-content: space-between; margin: 1rem 0; font-size: 1.15rem; }
+    .cart-actions { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; }
+    .cart-clear { background: none; border: none; color: var(--cart-muted); text-decoration: underline; cursor: pointer; }
+    .cart-checkout {
+      background: var(--cart-accent);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .cart-checkout:hover { background: var(--cart-accent-dark); }
+
+    @media (max-width: 480px) {
+      .cart-item { grid-template-columns: 1fr auto; }
+      .cart-item-sum { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Kingpin Pizzat</h1>
+    <div>🛒 Ostoskori (<span data-cart-count>0</span>)</div>
+  </header>
+
+  <div class="layout">
+    <section class="menu">
+      <div class="pizza">
+        <div><strong>Margherita</strong><br>Tomaatti, mozzarella</div>
+        <div>
+          9,90 €
+          <button class="add-to-cart" data-id="margherita" data-name="Margherita" data-price="9.90">Lisää koriin</button>
+        </div>
+      </div>
+      <div class="pizza">
+        <div><strong>Pepperoni</strong><br>Tomaatti, juusto, pepperoni</div>
+        <div>
+          11,50 €
+          <button class="add-to-cart" data-id="pepperoni" data-name="Pepperoni" data-price="11.50">Lisää koriin</button>
+        </div>
+      </div>
+      <div class="pizza">
+        <div><strong>Kasvis</strong><br>Paprika, sipuli, sieni, oliivi</div>
+        <div>
+          10,90 €
+          <button class="add-to-cart" data-id="kasvis" data-name="Kasvis" data-price="10.90">Lisää koriin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ostoskori renderöityy tähän -->
+    <div id="cart" data-checkout-url="kassa.html"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'pizzaCart';
+      const MAX_QTY = 20;
+
+      const euro = new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR' });
+
+      let items = load();
+
+      /* ---------- Tallennus ---------- */
+
+      function load() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          return Array.isArray(data) ? data : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {
+          console.warn('Ostoskorin tallennus epäonnistui', e);
+        }
+        update();
+      }
+
+      /* ---------- Ostoskorin toiminnot ---------- */
+
+      function addItem(item, qty) {
+        qty = qty || 1;
+        const price = Number(item.price);
+        if (!item.id || !item.name || isNaN(price)) {
+          console.warn('Virheellinen tuote', item);
+          return;
+        }
+        const existing = items.find(function (i) { return i.id === item.id; });
+        if (existing) {
+          existing.qty = Math.min(existing.qty + qty, MAX_QTY);
+        } else {
+          items.push({
+            id: String(item.id),
+            name: String(item.name),
+            price: price,
+            qty: Math.min(qty, MAX_QTY)
+          });
+        }
+        save();
+      }
+
+      function removeItem(id) {
+        items = items.filter(function (i) { return i.id !== id; });
+        save();
+      }
+
+      function setQty(id, qty) {
+        qty = parseInt(qty, 10);
+        if (isNaN(qty) || qty <= 0) return removeItem(id);
+        const item = items.find(function (i) { return i.id === id; });
+        if (item) {
+          item.qty = Math.min(qty, MAX_QTY);
+          save();
+        }
+      }
+
+      function clear() {
+        items = [];
+        save();
+      }
+
+      function getItems() {
+        return items.map(function (i) { return Object.assign({}, i); });
+      }
+
+      function getCount() {
+        return items.reduce(function (sum, i) { return sum + i.qty; }, 0);
+      }
+
+      function getTotal() {
+        const cents = items.reduce(function (sum, i) {
+          return sum + Math.round(i.price * 100) * i.qty;
+        }, 0);
+        return cents / 100;
+      }
+
+      /* ---------- Näkymä ---------- */
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function render() {
+        document.querySelectorAll('[data-cart-count]').forEach(function (el) {
+          el.textContent = getCount();
+        });
+
+        const container = document.getElementById('cart');
+        if (!container) return;
+
+        const checkoutUrl = container.dataset.checkoutUrl || 'kassa.html';
+
+        if (items.length === 0) {
+          container.innerHTML =
+            '<div class="cart-box"><h2>Ostoskori</h2>' +
+            '<p class="cart-empty">Ostoskorisi on tyhjä.</p></div>';
+          return;
+        }
+
+        const rows = items.map(function (i) {
+          const id = escapeHtml(i.id);
+          return (
+            '<li class="cart-item">' +
+              '<div class="cart-item-info">' +
+                '<span class="cart-item-name">' + escapeHtml(i.name) + '</span>' +
+                '<span class="cart-item-price">' + euro.format(i.price) + ' / kpl</span>' +
+              '</div>' +
+              '<div class="cart-item-controls">' +
+                '<button type="button" class="cart-btn" data-cart-action="dec" data-id="' + id + '" aria-label="Vähennä määrää">−</button>' +
+                '<span class="cart-qty">' + i.qty + '</span>' +
+                '<button type="button" class="cart-btn" data-cart-action="inc" data-id="' + id + '" aria-label="Lisää määrää">+</button>' +
+              '</div>' +
+              '<div class="cart-item-sum">' + euro.format(i.price * i.qty) + '</div>' +
+              '<button type="button" class="cart-remove" data-cart-action="remove" data-id="' + id + '" aria-label="Poista tuote">✕</button>' +
+            '</li>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="cart-box">' +
+            '<h2>Ostoskori</h2>' +
+            '<ul class="cart-list">' + rows + '</ul>' +
+            '<div class="cart-total"><span>Yhteensä</span><strong>' + euro.format(getTotal()) + '</strong></div>' +
+            '<div class="cart-actions">' +
+              '<button type="button" class="cart-clear" data-cart-action="clear">Tyhjennä kori</button>' +
+              '<a class="cart-checkout" href="' + escapeHtml(checkoutUrl) + '">Siirry kassalle</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function update() {
+        render();
+        document.dispatchEvent(new CustomEvent('cart:updated', {
+          detail: { items: getItems(), total: getTotal(), count: getCount() }
+        }));
+      }
+
+      /* ---------- Tapahtumat ---------- */
+
+      document.addEventListener('click', function (e) {
+        const addBtn = e.target.closest('.add-to-cart');
+        if (addBtn) {
+          addItem({
+            id: addBtn.dataset.id,
+            name: addBtn.dataset.name,
+            price: addBtn.dataset.price
+          });
+          addBtn.classList.add('added');
+          setTimeout(function () { addBtn.classList.remove('added'); }, 600);
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-cart-action]');
+        if (!actionBtn) return;
+
+        const id = actionBtn.dataset.id;
+        const item = items.find(function (i) { return i.id === id; });
+
+        switch (actionBtn.dataset.cartAction) {
+          case 'inc':    if (item) setQty(id, item.qty + 1); break;
+          case 'dec':    if (item) setQty(id, item.qty - 1); break;
+          case 'remove': removeItem(id); break;
+          case 'clear':  clear(); break;
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY) {
+          items = load();
+          update();
+        }
+      });
+
+      /* ---------- Käynnistys ---------- */
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+      } else {
+        render();
+      }
+
+      window.Cart = {
+        add: addItem,
+        remove: removeItem,
+        setQty: setQty,
+        clear: clear,
+        getItems: getItems,
+        getCount: getCount,
+        getTotal: getTotal,
+        format: function (n) { return euro.format(n); }
+      };
+    })();
+  </script>
+</body>
+</html>
