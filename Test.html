@@ -1,0 +1,44 @@
+<DOCTYPE html>
+<html lang="fi">
+<head>
+   <meta charset="UTF-8">
+   <title>kingpin-pizzat</title>
+   <style>
+   body{background-image: url("Kuvat/Pizza9.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;}
+    h1 {background-color: hsla(20, 89%, 28%, 0.69);
+        color:  hsl(0, 0%, 0%);
+        text-align: center;
+        font-family: cursive;
+        font-size: 40px;}
+    p  {background-color: hsla(17, 76%, 90%, 0.447);
+        color:  hsl(0, 0%, 0%);
+        text-align: center;
+        font-family: cursive;}
+button {background-color:  hsla(0, 93%, 21%, 0.74);
+        color:  hsl(0, 67%, 63%);
+        /*font-weight: bold;*/
+        font-family: cursive;
+        cursor: pointer}
+button:hover {color: #fac5b0;}
+button img {width: 100%;}
+   </style>
+<script>
+    function EtusivuButton()
+    {
+        window.location.href = "Etusivu.html";
+        /*alert("Etusivuun palaaminen");*/
+    }
+</script>
+</head>
+<body >
+<h1>Kingpin-Pizzat - Tietoa meistä</h1>
+        <p>Perustettu syksyllä 2026.
+        <br>Perustajat: Amanda, Diego, Neo, Ranon ja Shukri.<br><br>...</p>
+        <div style= "display: grid; grid-template-columns: 1fr; gap: 15px; max-width: 100px; margin: 20px auto;">
+        <button onclick="EtusivuButton()">Palaa takaisin</button></div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<DOCTYPE html>
+<html lang="fi">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>kingpin-pizzat</title>
+   <style>
+   body{background-image: url("Kuvat/Pizza3.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        transition: background-color .5s;}
+    h1 {background-color: hsla(20, 89%, 28%, 0.69);
+        color:  hsl(0, 0%, 0%);
+        text-align: center;
+        font-family: cursive;
+        font-size: 50px;}
+    h2 {background-color: hsla(20, 89%, 28%, 0.69);
+        color:  hsl(0, 0%, 0%);
+        text-align: center;
+        font-family: cursive;
+        font-size: 20px;}
+    p  {background-color: hsla(0, 85%, 82%, 0.447);
+        color:  hsl(0, 0%, 0%);
+        text-align: center;
+        font-family: cursive;}
+ button{background-color:  hsla(0, 93%, 21%, 0.74);
+        color:  hsl(0, 67%, 63%);
+        /*font-weight: bold;*/
+        font-family: cursive;
+        cursor: pointer}
+button img{width: 100%;}
+button:hover {color: #fac5b0;}
+  span {font-size:25px;
+        font-family: cursive;
+        cursor: pointer;}
+span:hover {color: #fac5b0;}
+img {width: 40px;}
+
+.sidenav {height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111111a3;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 50px;}
+.sidenav a {padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  /*font-family: cursive;*/
+  color: #ea591f;
+  display: block;
+  transition: 0.3s;}
+.sidenav a:hover {color: #fac5b0;}
+.sidenav .closebtn {position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;}
+#main {transition: margin-left .5s; padding: 16px;}
+/*@media screen and (max-height: 448px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}}*/
+   </style>
+<script>
+    function MenuButton()
+    {
+        window.location.href = "Test.html";
+    }
+    function OwnListButton()
+    {
+        window.location.href = "Test.html";
+    }
+    function AleButton()
+    {
+        window.location.href = "Test.html";
+    }
+    function InfoButton()
+    {
+        window.location.href = "Test.html";
+    }
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "200px";
+        document.getElementById("main").style.marginLeft = "200px";
+        document.getElementById("Meow").style.display = "none";}
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+        document.getElementById("main").style.marginLeft= "0";
+        document.getElementById("Meow").style.display = "Inline-block";}
+</script>
+</head>
+<body>
+  <div id="main">
+    <header><div><h1><img src="Kuvat/PizzaLogo.jpg">  Kingpin-Pizzat - Etusivu</h1></div></header>
+      <p>Kingpin-Pizzat; maailman parhaat pizzat nyt tilattavissa netistä!</p>
+  <div><span id="Meow" onclick="openNav()">&#9776; Sivuvalikko</span></div>
+  <div style= "display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 450px; margin: 20px auto;">
+      <button onclick="MenuButton()">
+      <img src="Kuvat/Pizza5.jpg">Menu</button>
+      <button onclick="OwnListButton()">
+      <img src="Kuvat/Pizza8.jpg">Ostoskori</button>
+      <button onclick="AleButton()">
+      <img src="Kuvat/Pizza2.jpg">Tarjoukset</button>
+      <button onclick="InfoButton()">
+      <img src="Kuvat/Pizza1.jpg">Tietoa meistä</button>
+      </div>
+      <h2>Yhteistiedot:</h2>
+      <p>Puh. 555*****47
+      <br>Sähköposti: kingpinpizza@email.com
+      <br>Tekijät: Amanda, Diego, Neo, Ranon ja Shukri</p>
+  </div> 
+  <div id="mySidenav" class="sidenav">
+      <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+      <a href="#" onclick="MenuButton()">Menu</a>
+      <a href="#" onclick="OwnListButton()">Ostoskori</a>
+      <a href="#" onclick="AleButton()">Tarjoukset</a>
+      <a href="#" onclick="InfoButton()">Tietoa meistä</a>
+</div>
+</body>
+</html>
