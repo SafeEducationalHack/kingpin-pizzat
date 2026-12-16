@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingpin Pizzat - Tarjoukset</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #181818;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            color: #e63939;
+            font-size: 40px;
+        }
+
+        nav {
+            background-color: #c62828;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .esittely {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .esittely h2 {
+            font-size: 32px;
+            color: #c62828;
+        }
+
+        .tarjoukset {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .kortti {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .kortti:hover {
+            transform: translateY(-5px);
+        }
+
+        .pizza {
+            font-size: 80px;
+        }
+
+        .merkki {
+            background-color: #c62828;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .kortti h3 {
+            font-size: 24px;
+        }
+
+        .kortti p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .vanha {
+            color: gray;
+            text-decoration: line-through;
+        }
+
+        .hinta {
+            color: #c62828;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #8e1717;
+        }
+
+        footer {
+            background-color: #181818;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍕 Kingpin Pizzat</h1>
+    <p>Parhaat pizzat parhaaseen hintaan!</p>
+</header>
+
+<nav>
+    <a href="index.html">Etusivu</a>
+    <a href="menu.html">Menu</a>
+    <a href="tarjoukset.html">Tarjoukset</a>
+</nav>
+
+<section class="esittely">
+    <h2>🔥 Tämän viikon tarjoukset</h2>
+    <p>Tutustu mahtaviin tarjouksiimme ja löydä suosikkipizzasi!</p>
+</section>
+
+<section class="tarjoukset">
+
+    <div class="kortti">
+        <div class="pizza">🍕</div>
+        <span class="merkki">SUOSITUIN</span>
+        <h3>Pepperoni Special</h3>
+        <p>Pepperonia, tomaattikastiketta ja runsaasti juustoa.</p>
+        <p class="vanha">15,90 €</p>
+        <p class="hinta">11,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+    <div class="kortti">
+        <div class="pizza">🍕</div>
+        <span class="merkki">PERHETARJOUS</span>
+        <h3>Family Pizza</h3>
+        <p>Iso perhepizza neljällä vapaavalintaisella täytteellä.</p>
+        <p class="vanha">21,90 €</p>
+        <p class="hinta">16,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+    <div class="kortti">
+        <div class="pizza">🧀</div>
+        <span class="merkki">SÄÄSTÄ 4 €</span>
+        <h3>Margherita</h3>
+        <p>Klassinen pizza mozzarellalla ja tuoreella basilikalla.</p>
+        <p class="vanha">13,90 €</p>
+        <p class="hinta">9,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+    <div class="kortti">
+        <div class="pizza">🍗</div>
+        <span class="merkki">UUTUUS</span>
+        <h3>BBQ Chicken</h3>
+        <p>Kanaa, BBQ-kastiketta, punasipulia ja juustoa.</p>
+        <p class="vanha">16,90 €</p>
+        <p class="hinta">12,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+    <div class="kortti">
+        <div class="pizza">🍕</div>
+        <span class="merkki">2 KPL</span>
+        <h3>Double Pizza</h3>
+        <p>Kaksi normaalikokoista pizzaa yhdellä tarjoushinnalla.</p>
+        <p class="vanha">27,80 €</p>
+        <p class="hinta">19,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+    <div class="kortti">
+        <div class="pizza">🎓</div>
+        <span class="merkki">OPISKELIJOILLE</span>
+        <h3>Opiskelijatarjous</h3>
+        <p>Normaalikokoinen pizza opiskelijakortilla.</p>
+        <p class="vanha">14,90 €</p>
+        <p class="hinta">10,90 €</p>
+        <button>Tilaa nyt</button>
+    </div>
+
+</section>
+
+<footer>
+    <h3>Kingpin Pizzat 🍕</h3>
+    <p>Tuoretta pizzaa ja hyviä tarjouksia!</p>
+    <p>© 2026 Kingpin Pizzat</p>
+</footer>
+
+</body>
+</html>
