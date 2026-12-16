@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruokalista | Kingpin Pizzeria</title>
+    <style>
+      :root {
+        --tausta: #fff;
+        --teksti: #1d1630;
+        --paa: #3b1f6b;
+        --kulta: #f2b81f;
+        --viiva: #ddd6ea;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--tausta);
+        color: var(--teksti);
+        line-height: 1.5;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        padding: 1rem 5%;
+        background: var(--paa);
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+      }
+      nav a[aria-current] {
+        color: var(--kulta);
+        font-weight: 700;
+      }
+      nav .logo {
+        margin-right: auto;
+        font-weight: 800;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 1.5rem 5% 3rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin: 0.5rem 0 0;
+      }
+      h2 {
+        border-bottom: 4px solid var(--kulta);
+        display: inline-block;
+      }
+      button {
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        border: 2px solid var(--paa);
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        background: var(--paa);
+        color: #fff;
+      }
+      button.vaalea {
+        background: #fff;
+        color: var(--paa);
+      }
+      button[aria-pressed="true"] {
+        background: var(--kulta);
+        border-color: var(--kulta);
+        color: var(--teksti);
+      }
+      :focus-visible {
+        outline: 3px solid var(--kulta);
+        outline-offset: 2px;
+      }
+      .suodattimet {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .ruudukko {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+      article {
+        border: 1px solid var(--viiva);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      article img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+      }
+      .sisalto {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .sisalto h3 {
+        margin: 0;
+      }
+      .sisalto p {
+        margin: 0.3rem 0 1rem;
+      }
+      .alarivi {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      dialog {
+        border: 0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        width: min(92vw, 400px);
+        color: var(--teksti);
+      }
+      dialog::backdrop {
+        background: rgba(29, 22, 48, 0.7);
+      }
+      fieldset {
+        border: 1px solid var(--viiva);
+        margin: 0 0 1rem;
+      }
+      label {
+        display: block;
+        padding: 0.2rem 0;
+      }
+      input[type="number"] {
+        width: 5rem;
+        font: inherit;
+      }
+      #ilmoitus {
+        position: fixed;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--teksti);
+        color: #fff;
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+      }
+      #ilmoitus:empty {
+        display: none;
+      }
+      footer {
+        background: var(--paa);
+        color: #fff;
+        text-align: center;
+        padding: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="index.html">Kingpin Pizzeria</a>
+      <a href="index.html">Etusivu</a>
+      <a href="menu.html" aria-current="page">Ruokalista</a>
+      <a href="ostoskori.html">Ostoskori (<span id="maara">0</span>)</a>
+      <a href="yhteystiedot.html">Yhteystiedot</a>
+    </nav>
+
+    <main>
+      <h1>Ruokalista</h1>
+      <p>
+        Valitse suosikkisi ja lisää se koriin. L = laktoositon, VG = vegaaninen.
+      </p>
+      <div class="suodattimet" id="suodattimet"></div>
+      <div id="lista"></div>
+    </main>
+
+    <footer>
+      Kingpin Pizzeria. Osoite, puhelinnumero ja aukioloajat lisätään tähän.
+    </footer>
+
+    <dialog id="ikkuna" aria-labelledby="ikkunaNimi">
+      <form method="dialog" id="lomake">
+        <h2 id="ikkunaNimi"></h2>
+        <fieldset id="koot">
+          <legend>Koko</legend>
+          <label
+            ><input type="radio" name="koko" value="0" checked />
+            Normaali</label
+          >
+          <label
+            ><input type="radio" name="koko" value="4" /> Perhe (+4,00 €)</label
+          >
+        </fieldset>
+        <fieldset id="taytteet">
+          <legend>Lisätäytteet (1,50 € / kpl)</legend>
+          <label><input type="checkbox" value="Juusto" /> Juusto</label>
+          <label><input type="checkbox" value="Ananas" /> Ananas</label>
+          <label><input type="checkbox" value="Jalapeño" /> Jalapeño</label>
+        </fieldset>
+        <label
+          >Määrä
+          <input type="number" id="kpl" min="1" max="20" value="1" required
+        /></label>
+        <p>
+          <strong>Yhteensä: <span id="summa"></span></strong>
+        </p>
+        <button value="lisaa">Lisää koriin</button>
+        <button value="peruuta" class="vaalea" formnovalidate>Peruuta</button>
+      </form>
+    </dialog>
+    <div id="ilmoitus" role="status"></div>
+
+    <script>
+      // Hinnat ja tuotteet ovat esimerkkejä. Vaihda ne ryhmän omiin.
+      const tuotteet = [
+        {
+          luokka: "Pizzat",
+          nimi: "Margherita",
+          kuvaus: "Tomaatti, mozzarella, basilika (L)",
+          hinta: 10,
+          kuva: "margherita",
+        },
+        {
+          luokka: "Pizzat",
+          nimi: "Kingpin Special",
+          kuvaus: "Kebab, sipuli, jalapeño, valkosipuli",
+          hinta: 13,
+          kuva: "special",
+        },
+        {
+          luokka: "Pizzat",
+          nimi: "Vege",
+          kuvaus: "Paprika, herkkusieni, oliivi, punasipuli",
+          hinta: 11,
+          kuva: "vege",
+        },
+        {
+          luokka: "Kebabit",
+          nimi: "Kebab ranskalaisilla",
+          kuvaus: "Kebabliha, ranskalaiset, salaatti, kastike",
+          hinta: 12,
+          kuva: "kebab",
+        },
+        {
+          luokka: "Salaatit",
+          nimi: "Kreikkalainen salaatti",
+          kuvaus: "Feta, kurkku, tomaatti, oliivi (L)",
+          hinta: 9.5,
+          kuva: "salaatti",
+        },
+        {
+          luokka: "Juomat",
+          nimi: "Virvoitusjuoma 0,5 l",
+          kuvaus: "Kysy maut kassalta (VG)",
+          hinta: 3,
+          kuva: "juoma",
+        },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const euro = (n) => n.toFixed(2).replace(".", ",") + " €";
+      let valittu;
+
+      // Ostoskori tallennetaan selaimeen, jotta ostoskorisivu voi lukea sen
+      let kori = [];
+      try {
+        kori = JSON.parse(localStorage.getItem("kori")) || [];
+      } catch (e) {}
+
+      function paivitaMaara() {
+        $("maara").textContent = kori.reduce((s, r) => s + r.kpl, 0);
+      }
+
+      function lisaaKoriin(rivi) {
+        kori.push(rivi);
+        try {
+          localStorage.setItem("kori", JSON.stringify(kori));
+        } catch (e) {}
+        paivitaMaara();
+        $("ilmoitus").textContent = rivi.nimi + " lisätty koriin";
+        setTimeout(() => ($("ilmoitus").textContent = ""), 2500);
+      }
+
+      function naytaLista(suodatin) {
+        $("lista").innerHTML = "";
+        const luokat = [...new Set(tuotteet.map((t) => t.luokka))];
+        luokat
+          .filter((l) => suodatin === "Kaikki" || l === suodatin)
+          .forEach((luokka) => {
+            const osio = document.createElement("section");
+            osio.innerHTML = `<h2>${luokka}</h2><div class="ruudukko"></div>`;
+            tuotteet
+              .filter((t) => t.luokka === luokka)
+              .forEach((t) => {
+                const kortti = document.createElement("article");
+                kortti.innerHTML = `
+        <img src="kuvat/${t.kuva}.jpg" alt="${t.nimi}" onerror="this.remove()">
+        <div class="sisalto">
+          <h3>${t.nimi}</h3><p>${t.kuvaus}</p>
+          <div class="alarivi"><strong>${euro(t.hinta)}</strong><button>Lisää koriin</button></div>
+        </div>`;
+                kortti.querySelector("button").onclick = () => {
+                  if (t.luokka !== "Pizzat")
+                    return lisaaKoriin({
+                      nimi: t.nimi,
+                      hinta: t.hinta,
+                      kpl: 1,
+                      lisat: [],
+                    });
+                  valittu = t;
+                  $("lomake").reset();
+                  $("ikkunaNimi").textContent = t.nimi;
+                  $("ikkuna").returnValue = "";
+                  paivitaSumma();
+                  $("ikkuna").showModal();
+                };
+                osio.lastElementChild.append(kortti);
+              });
+            $("lista").append(osio);
+          });
+      }
+
+      function valinnat() {
+        const koko = Number(
+          document.querySelector("[name=koko]:checked").value,
+        );
+        const lisat = [
+          ...document.querySelectorAll("#taytteet input:checked"),
+        ].map((i) => i.value);
+        if (koko) lisat.unshift("Perhekoko");
+        const hinta =
+          valittu.hinta +
+          koko +
+          lisat.filter((l) => l !== "Perhekoko").length * 1.5;
+        return {
+          nimi: valittu.nimi,
+          hinta,
+          kpl: Number($("kpl").value),
+          lisat,
+        };
+      }
+
+      function paivitaSumma() {
+        const v = valinnat();
+        $("summa").textContent = euro(v.hinta * v.kpl);
+      }
+
+      $("lomake").oninput = paivitaSumma;
+      $("ikkuna").onclose = () => {
+        if ($("ikkuna").returnValue === "lisaa") lisaaKoriin(valinnat());
+      };
+
+      ["Kaikki", "Pizzat", "Kebabit", "Salaatit", "Juomat"].forEach((nimi) => {
+        const nappi = document.createElement("button");
+        nappi.className = "vaalea";
+        nappi.textContent = nimi;
+        nappi.setAttribute("aria-pressed", nimi === "Kaikki");
+        nappi.onclick = () => {
+          [...$("suodattimet").children].forEach((n) =>
+            n.setAttribute("aria-pressed", n === nappi),
+          );
+          naytaLista(nimi);
+        };
+        $("suodattimet").append(nappi);
+      });
+
+      naytaLista("Kaikki");
+      paivitaMaara();
+    </script>
+  </body>
+</html>
