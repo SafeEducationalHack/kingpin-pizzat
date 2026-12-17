@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tilaa tuoreet pizzat helposti verkossa.">
+  <title>Pizzeria Napoli – tilaa pizza</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#alku" aria-label="Pizzeria Napoli, etusivu">
+      <span class="brand-mark" aria-hidden="true">🍕</span>
+      <span>Pizzeria <strong>Napoli</strong></span>
+    </a>
+    <a class="top-link" href="#tilaus">Tee tilaus <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="alku">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Tuoreena uunista, juuri sinulle</p>
+        <h1 id="hero-title">Hyvä pizza.<br><span>Hyvä mieli.</span></h1>
+        <p class="hero-copy">Valitse suosikkisi ja tee tilaus helposti. Noudat tai valitset toimituksen – me hoidamme loput.</p>
+        <a class="button button-light" href="#tilaus">Tilaa nyt <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-stamp" aria-label="Paistettu rakkaudella"><span>PAISTETTU</span><strong>♥</strong><span>RAKKAUDELLA</span></div>
+    </section>
+
+    <section class="order-section" id="tilaus" aria-labelledby="order-title">
+      <div class="section-heading">
+        <p class="eyebrow">Sinun valintasi</p>
+        <h2 id="order-title">Tee tilaus</h2>
+        <p>Valitse pizzat, täytä yhteystietosi ja lähetä tilaus.</p>
+      </div>
+
+      <form id="order-form">
+        <section class="form-card" aria-labelledby="pizza-title">
+          <div class="card-heading"><span class="step">01</span><div><h3 id="pizza-title">Valitse pizzat</h3><p>Valitse haluamasi määrä jokaista pizzaa.</p></div></div>
+          <div class="pizza-list">
+            <div class="pizza-row">
+              <div><h4>Margherita <span class="tag">Kasvis</span></h4><p>Tomaattikastike, mozzarella, basilika</p></div>
+              <span class="price">12,50 €</span>
+              <label class="quantity-label" for="qty-margherita">Määrä</label><input id="qty-margherita" class="quantity" name="Margherita" type="number" min="0" max="20" value="0" data-name="Margherita" data-price="12.5">
+            </div>
+            <div class="pizza-row">
+              <div><h4>Pepperoni</h4><p>Tomaattikastike, mozzarella, pepperoni</p></div>
+              <span class="price">14,50 €</span>
+              <label class="quantity-label" for="qty-pepperoni">Määrä</label><input id="qty-pepperoni" class="quantity" name="Pepperoni" type="number" min="0" max="20" value="0" data-name="Pepperoni" data-price="14.5">
+            </div>
+            <div class="pizza-row">
+              <div><h4>Quattro Formaggi <span class="tag">Kasvis</span></h4><p>Mozzarella, gorgonzola, parmesaani, provolone</p></div>
+              <span class="price">15,00 €</span>
+              <label class="quantity-label" for="qty-quattro">Määrä</label><input id="qty-quattro" class="quantity" name="Quattro Formaggi" type="number" min="0" max="20" value="0" data-name="Quattro Formaggi" data-price="15">
+            </div>
+            <div class="pizza-row">
+              <div><h4>Fantasia</h4><p>Kinkku, herkkusieni, paprika, mozzarella</p></div>
+              <span class="price">15,50 €</span>
+              <label class="quantity-label" for="qty-fantasia">Määrä</label><input id="qty-fantasia" class="quantity" name="Fantasia" type="number" min="0" max="20" value="0" data-name="Fantasia" data-price="15.5">
+            </div>
+          </div>
+          <div class="total-line"><span>Yhteensä</span><strong id="live-total">0,00 €</strong></div>
+        </section>
+
+        <section class="form-card" aria-labelledby="delivery-title">
+          <div class="card-heading"><span class="step">02</span><div><h3 id="delivery-title">Nouto vai toimitus?</h3><p>Toimitusmaksu on 3,90 €. Nouto on maksuton.</p></div></div>
+          <fieldset class="choice-group">
+            <legend class="visually-hidden">Valitse nouto tai toimitus</legend>
+            <label class="choice"><input type="radio" name="fulfillment" value="nouto" checked><span class="choice-icon">🏃</span><span><strong>Noudan itse</strong><small>Valmis noin 20–30 minuutissa</small></span></label>
+            <label class="choice"><input type="radio" name="fulfillment" value="toimitus"><span class="choice-icon">🛵</span><span><strong>Toimitus</strong><small>Toimitusmaksu 3,90 €</small></span></label>
+          </fieldset>
+          <div id="address-wrap" class="address-wrap" hidden>
+            <label for="address">Toimitusosoite <span class="required">*</span></label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Katuosoite ja asunnon numero">
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="customer-title">
+          <div class="card-heading"><span class="step">03</span><div><h3 id="customer-title">Yhteystiedot ja maksu</h3><p>Tarvitsemme tietosi tilauksen käsittelyä varten.</p></div></div>
+          <div class="input-grid">
+            <div class="field"><label for="customer-name">Nimi <span class="required">*</span></label><input id="customer-name" name="customerName" type="text" autocomplete="name" placeholder="Etunimi Sukunimi" required></div>
+            <div class="field"><label for="phone">Puhelinnumero <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="040 123 4567" required></div>
+            <div class="field field-full"><label for="email">Sähköposti <span class="optional">(vapaaehtoinen)</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="sinä@example.com"></div>
+            <div class="field field-full"><label for="payment">Maksutapa</label><select id="payment" name="payment"><option value="Kortti paikan päällä">Kortti paikan päällä</option><option value="Käteinen paikan päällä">Käteinen paikan päällä</option></select></div>
+            <div class="field field-full"><label for="notes">Lisätiedot <span class="optional">(vapaaehtoinen)</span></label><textarea id="notes" name="notes" rows="3" placeholder="Esimerkiksi allergiat tai toimitusohjeet"></textarea></div>
+          </div>
+        </section>
+
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+        <div class="submit-row"><p>Kun lähetät tilauksen, näet tilausvahvistuksen tällä sivulla.</p><button class="button button-primary" type="submit">Vahvista tilaus <span aria-hidden="true">→</span></button></div>
+      </form>
+
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-title" tabindex="-1" hidden>
+        <div class="confirmation-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow">Tilaus vastaanotettu</p>
+        <h2 id="confirmation-title">Kiitos tilauksestasi, <span id="confirm-name"></span>!</h2>
+        <p class="confirmation-copy">Tässä on tilauksesi yhteenveto. Ota tilausnumero talteen.</p>
+        <div class="order-number">Tilausnumero <strong id="confirm-number"></strong></div>
+        <div id="confirm-items" class="confirm-items"></div>
+        <div class="confirm-details"><div><span>Tilaustapa</span><strong id="confirm-fulfillment"></strong></div><div><span>Maksutapa</span><strong id="confirm-payment"></strong></div><div id="confirm-address-row" hidden><span>Toimitusosoite</span><strong id="confirm-address"></strong></div><div id="confirm-notes-row" hidden><span>Lisätiedot</span><strong id="confirm-notes"></strong></div></div>
+        <div class="confirm-total"><span>Yhteensä</span><strong id="confirm-total"></strong></div>
+        <p class="demo-note">Tämä on esimerkkitilauslomake. Tilaustiedot näkyvät tällä sivulla, eikä tilausta lähetetä ravintolaan.</p>
+        <button id="new-order" class="button button-outline" type="button">Tee uusi tilaus</button>
+      </section>
+    </section>
+  </main>
+
+  <footer><span class="footer-brand">Pizzeria Napoli</span><span>Hyvää ruokahalua! <span aria-hidden="true">♥</span></span></footer>
+</body>
+</html>
